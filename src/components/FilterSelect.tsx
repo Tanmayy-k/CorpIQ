@@ -151,16 +151,21 @@ export function FilterSelect({
             e.preventDefault();
           }
         }}
-        className={`flex h-9 w-full ${minWidthClass} items-center justify-between gap-2 rounded-lg border bg-white px-3 text-xs font-medium shadow-2xs transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600/20 disabled:cursor-not-allowed disabled:bg-slate-100 sm:w-auto ${
+        className={`flex h-9 w-full ${minWidthClass} items-center justify-between gap-2 rounded-lg border px-3 text-xs font-medium shadow-[0_1px_2px_rgba(11,31,58,0.03)] transition motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/25 disabled:cursor-not-allowed disabled:bg-slate-100 sm:w-auto ${
           value
-            ? 'border-blue-300 bg-blue-50/40 text-navy-900 hover:border-blue-400'
-            : 'border-slate-300 text-slate-700 hover:border-slate-400'
+            ? 'border-blue-300 bg-blue-50/70 text-navy-900 hover:border-blue-400'
+            : 'border-slate-200/90 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50/60'
         }`}
       >
-        <span className="truncate">{displayLabel}</span>
+        <span className="flex min-w-0 items-center gap-1.5">
+          {value && (
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand-blue" aria-hidden="true" />
+          )}
+          <span className="truncate">{displayLabel}</span>
+        </span>
         <ChevronDown
           className={`h-3.5 w-3.5 shrink-0 text-slate-400 transition-transform motion-reduce:transition-none ${
-            open ? 'rotate-180 text-blue-600' : ''
+            open ? 'rotate-180 text-brand-blue' : ''
           }`}
           aria-hidden="true"
         />
@@ -171,7 +176,7 @@ export function FilterSelect({
           id={listboxId}
           role="listbox"
           aria-labelledby={labelId}
-          className="absolute left-0 right-0 z-30 mt-1.5 max-h-64 min-w-[180px] overflow-auto rounded-xl border border-slate-200 bg-white p-1 shadow-[0_8px_24px_rgba(11,31,58,0.12)] sm:left-auto sm:right-0"
+          className="animate-fade-in shadow-popover absolute left-0 right-0 z-30 mt-1.5 max-h-64 min-w-[196px] overflow-auto rounded-xl border border-slate-200/90 bg-white p-1.5 sm:left-auto sm:right-0"
         >
           {allItems.map((option, idx) => {
             const isSelected = option === value;
@@ -192,17 +197,17 @@ export function FilterSelect({
                   e.preventDefault();
                   selectValue(option);
                 }}
-                className={`flex cursor-pointer items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-xs transition ${
+                className={`flex cursor-pointer items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-xs transition-colors motion-reduce:transition-none ${
                   isHighlighted
                     ? 'bg-slate-100 text-navy-900'
                     : isSelected
-                      ? 'text-blue-900'
+                      ? 'bg-blue-50/50 text-blue-900'
                       : 'text-slate-700'
                 } ${isSelected ? 'font-semibold' : 'font-medium'}`}
               >
                 <span className="truncate">{text}</span>
                 {isSelected && (
-                  <Check className="h-3.5 w-3.5 shrink-0 text-blue-600" aria-hidden="true" />
+                  <Check className="h-3.5 w-3.5 shrink-0 text-brand-blue" aria-hidden="true" />
                 )}
               </li>
             );

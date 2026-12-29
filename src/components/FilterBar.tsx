@@ -1,4 +1,4 @@
-import { FilterX, SlidersHorizontal, X } from 'lucide-react';
+import { ArrowDownAZ, FilterX, SlidersHorizontal, Sparkles, X } from 'lucide-react';
 import { FilterSelect } from './FilterSelect';
 
 interface FilterBarProps {
@@ -31,25 +31,47 @@ export function FilterBar({
   const hasFilters = Boolean(selectedState || selectedStatus);
 
   return (
-    <div className="space-y-3 border-b border-slate-200 pb-4">
+    <div className="space-y-3 rounded-xl border border-slate-200/80 bg-white px-3.5 py-3 shadow-[0_1px_2px_rgba(11,31,58,0.025)] sm:px-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div
-          className="flex items-baseline gap-2 text-sm text-slate-600"
+          className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-slate-600"
           aria-live="polite"
           aria-atomic="true"
         >
-          {hasQuery ? (
-            hasFilters ? (
+          <span className="inline-flex items-baseline gap-1.5">
+            {hasQuery ? (
+              hasFilters ? (
+                <>
+                  <span className="font-semibold text-navy-900 tabular-nums">
+                    {resultCount.toLocaleString('en-IN')}
+                  </span>
+                  <span>
+                    of{' '}
+                    <span className="font-medium text-slate-800 tabular-nums">
+                      {totalBeforeFilters.toLocaleString('en-IN')}
+                    </span>{' '}
+                    matching {totalBeforeFilters === 1 ? 'entity' : 'entities'}
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span className="font-semibold text-navy-900 tabular-nums">
+                    {resultCount.toLocaleString('en-IN')}
+                  </span>
+                  <span>matching {resultCount === 1 ? 'entity' : 'entities'}</span>
+                </>
+              )
+            ) : hasFilters ? (
               <>
                 <span className="font-semibold text-navy-900 tabular-nums">
                   {resultCount.toLocaleString('en-IN')}
                 </span>
                 <span>
                   of{' '}
-                  <span className="font-medium text-slate-700 tabular-nums">
+                  <span className="font-medium text-slate-800 tabular-nums">
                     {totalBeforeFilters.toLocaleString('en-IN')}
                   </span>{' '}
-                  matching {totalBeforeFilters === 1 ? 'entity' : 'entities'}
+                  registered companies
                 </span>
               </>
             ) : (
@@ -57,41 +79,30 @@ export function FilterBar({
                 <span className="font-semibold text-navy-900 tabular-nums">
                   {resultCount.toLocaleString('en-IN')}
                 </span>
-                <span>
-                  matching {resultCount === 1 ? 'entity' : 'entities'}
-                </span>
+                <span>registered companies</span>
               </>
-            )
-          ) : hasFilters ? (
-            <>
-              <span className="font-semibold text-navy-900 tabular-nums">
-                {resultCount.toLocaleString('en-IN')}
-              </span>
-              <span>
-                of{' '}
-                <span className="font-medium text-slate-700 tabular-nums">
-                  {totalBeforeFilters.toLocaleString('en-IN')}
-                </span>{' '}
-                registered companies
-              </span>
-            </>
-          ) : (
-            <>
-              <span className="font-semibold text-navy-900 tabular-nums">
-                {resultCount.toLocaleString('en-IN')}
-              </span>
-              <span>registered companies</span>
-            </>
-          )}
-          <span className="hidden text-xs text-slate-500 md:inline">
-            • {hasQuery ? 'Ranked by best match' : 'Sorted alphabetically'}
+            )}
+          </span>
+
+          <span className="hidden items-center gap-1 rounded-md border border-slate-200/80 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-500 md:inline-flex">
+            {hasQuery ? (
+              <>
+                <Sparkles className="h-3 w-3 text-brand-blue" aria-hidden="true" />
+                <span>Best match first</span>
+              </>
+            ) : (
+              <>
+                <ArrowDownAZ className="h-3 w-3 text-slate-400" aria-hidden="true" />
+                <span>Alphabetical</span>
+              </>
+            )}
           </span>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 mr-1">
-            <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
-            <span className="hidden sm:inline">Filter</span>
+          <div className="mr-0.5 hidden items-center gap-1.5 text-xs font-medium text-slate-500 sm:inline-flex">
+            <SlidersHorizontal className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+            <span>Filter</span>
           </div>
 
           <FilterSelect
@@ -118,7 +129,7 @@ export function FilterBar({
             <button
               type="button"
               onClick={onClearFilters}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs font-medium text-slate-700 transition hover:border-slate-300 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs font-medium text-slate-700 transition motion-reduce:transition-none hover:border-slate-300 hover:bg-slate-100 hover:text-navy-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
             >
               <FilterX className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
               <span>Clear</span>
@@ -128,30 +139,34 @@ export function FilterBar({
       </div>
 
       {hasFilters && (
-        <div className="flex flex-wrap items-center gap-2" role="region" aria-label="Active filters">
-          <span className="text-[11px] font-medium uppercase tracking-wide text-slate-500">
+        <div
+          className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-2.5"
+          role="region"
+          aria-label="Active filters"
+        >
+          <span className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
             Active:
           </span>
           {selectedState && (
             <button
               type="button"
               onClick={() => onStateChange('')}
-              className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 text-xs font-medium text-blue-800 transition hover:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+              className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50/90 px-2.5 py-0.5 text-xs font-medium text-blue-900 transition motion-reduce:transition-none hover:border-blue-300 hover:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
               aria-label={`Remove state filter: ${selectedState}`}
             >
               <span>State: {selectedState}</span>
-              <X className="h-3 w-3" aria-hidden="true" />
+              <X className="h-3 w-3 text-blue-600" aria-hidden="true" />
             </button>
           )}
           {selectedStatus && (
             <button
               type="button"
               onClick={() => onStatusChange('')}
-              className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 text-xs font-medium text-blue-800 transition hover:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+              className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50/90 px-2.5 py-0.5 text-xs font-medium text-blue-900 transition motion-reduce:transition-none hover:border-blue-300 hover:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
               aria-label={`Remove status filter: ${selectedStatus}`}
             >
               <span>Status: {selectedStatus}</span>
-              <X className="h-3 w-3" aria-hidden="true" />
+              <X className="h-3 w-3 text-blue-600" aria-hidden="true" />
             </button>
           )}
         </div>

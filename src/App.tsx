@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AlertCircle, X } from 'lucide-react';
+import { AlertCircle, ShieldCheck, X } from 'lucide-react';
 import { CompanyList } from './components/CompanyList';
 import { FilterBar } from './components/FilterBar';
 import { Header } from './components/Header';
@@ -204,74 +204,95 @@ export default function App() {
   const resetKey = `${query}::${selectedState}::${selectedStatus}`;
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
+    <div className="flex min-h-screen flex-col bg-[#f7f8fa] text-slate-900">
       <a
         href="#corpiq-search"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-navy-900 focus:px-3 focus:py-2 focus:text-xs focus:font-medium focus:text-white focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-navy-900 focus:px-3.5 focus:py-2 focus:text-xs focus:font-medium focus:text-white focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-brand-blue"
       >
         Skip to search
       </a>
 
       <Header meta={dataset?.meta ?? null} />
 
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
-        {/* Search Hero */}
-        <section className="space-y-4" aria-label="Company search">
-          <div className="space-y-1.5">
-            <h1 className="text-2xl font-semibold tracking-tight text-navy-900 sm:text-[28px]">
-              Indian Company Search
-            </h1>
-            <p className="max-w-2xl text-sm text-slate-600 sm:text-[15px]">
-              Verify registered corporate entities across India by current name, former name,
-              or CIN—with deterministic relevance ranking and duplicate-entity detection.
-            </p>
+      {/* Elevated Hero + Search Centerpiece Band */}
+      <section
+        className="bg-hero-surface relative overflow-x-clip border-b border-slate-200/80"
+        aria-label="Company search"
+      >
+        <div
+          className="bg-hero-grid pointer-events-none absolute inset-0"
+          aria-hidden="true"
+        />
+        <div className="relative mx-auto w-full max-w-5xl px-4 pb-8 pt-9 sm:px-6 sm:pb-10 sm:pt-12">
+          <div className="max-w-3xl space-y-4">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-blue-200/80 bg-blue-50/80 px-3 py-1 text-[11.5px] font-medium text-blue-900 shadow-2xs">
+              <ShieldCheck className="h-3.5 w-3.5 text-brand-blue" aria-hidden="true" />
+              <span>Entity Registry · Deterministic 6-Tier Search</span>
+            </div>
+
+            <div className="space-y-3">
+              <h1 className="text-[28px] font-bold leading-[1.12] tracking-[-0.03em] text-navy-950 sm:text-[40px] lg:text-[44px]">
+                Indian corporate intelligence.{' '}
+                <span className="bg-gradient-to-r from-navy-800 via-brand-blue to-blue-500 bg-clip-text text-transparent">
+                  One search away.
+                </span>
+              </h1>
+              <p className="max-w-2xl text-[14.5px] leading-relaxed text-slate-600 sm:text-[16px]">
+                Discover, verify and explore registered Indian companies through intelligent
+                name and CIN search.
+              </p>
+            </div>
           </div>
 
-          <SearchBar
-            value={query}
-            onChange={handleQueryChange}
-            onCommit={commitQuery}
-            onClear={handleClearSearch}
-            wasTruncated={searchResponse?.wasTruncated ?? false}
-            disabled={loading || Boolean(error)}
-          />
-
-          {ignoredUrlNotice && (
-            <div
-              role="status"
-              className="flex items-center justify-between gap-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900"
-            >
-              <span className="inline-flex items-center gap-1.5">
-                <AlertCircle className="h-3.5 w-3.5 shrink-0 text-amber-600" aria-hidden="true" />
-                {ignoredUrlNotice}
-              </span>
-              <button
-                type="button"
-                onClick={() => setIgnoredUrlNotice(null)}
-                aria-label="Dismiss notice"
-                className="rounded p-0.5 text-amber-700 transition hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            </div>
-          )}
-
-          {!loading && !error && (
-            <RecentSearches
-              searches={recentSearches}
-              activeQuery={query}
-              onSelect={commitQuery}
-              onClear={clearRecentSearches}
+          <div className="mt-7 space-y-4 sm:mt-8">
+            <SearchBar
+              value={query}
+              onChange={handleQueryChange}
+              onCommit={commitQuery}
+              onClear={handleClearSearch}
+              wasTruncated={searchResponse?.wasTruncated ?? false}
+              disabled={loading || Boolean(error)}
             />
-          )}
 
-          {!loading && !error && !hasQuery && !hasFilters && (
-            <InitialSearchHint onSelectQuery={commitQuery} />
-          )}
-        </section>
+            {ignoredUrlNotice && (
+              <div
+                role="status"
+                className="animate-fade-in flex items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50/90 px-3.5 py-2.5 text-xs text-amber-900 shadow-2xs"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <AlertCircle className="h-3.5 w-3.5 shrink-0 text-amber-600" aria-hidden="true" />
+                  {ignoredUrlNotice}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setIgnoredUrlNotice(null)}
+                  aria-label="Dismiss notice"
+                  className="rounded-md p-1 text-amber-700 transition motion-reduce:transition-none hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            )}
 
-        {/* Results Section */}
-        <section className="mt-8 space-y-4" aria-label="Search results">
+            {!loading && !error && (
+              <RecentSearches
+                searches={recentSearches}
+                activeQuery={query}
+                onSelect={commitQuery}
+                onClear={clearRecentSearches}
+              />
+            )}
+
+            {!loading && !error && !hasQuery && !hasFilters && (
+              <InitialSearchHint onSelectQuery={commitQuery} />
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Results Canvas */}
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
+        <section className="space-y-4" aria-label="Search results">
           {loading ? (
             <LoadingState />
           ) : error ? (
@@ -310,9 +331,13 @@ export default function App() {
       </main>
 
       <footer className="mt-auto border-t border-slate-200/80 bg-white">
-        <div className="mx-auto flex max-w-5xl flex-col gap-1 px-4 py-4 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <span>
-            <strong className="font-semibold text-navy-900">CorpIQ</strong> — Corporate intelligence. Simplified.
+        <div className="mx-auto flex max-w-5xl flex-col gap-1.5 px-4 py-5 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <span className="flex items-center gap-2">
+            <strong className="font-semibold tracking-tight text-navy-900">
+              Corp<span className="text-brand-blue">IQ</span>
+            </strong>
+            <span className="text-slate-300" aria-hidden="true">|</span>
+            <span>Corporate intelligence. Simplified.</span>
           </span>
           <span className="text-slate-500">
             Data source: companies.csv (fictional evaluation dataset)

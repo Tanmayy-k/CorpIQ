@@ -11,7 +11,7 @@ CorpIQ is an enterprise-grade, frontend-only Indian company search platform buil
 
 ## Screenshots
 
-| Desktop Overview (`1280×800`) | Mobile Typo Highlighting (`390×844`) |
+| Desktop Overview (`1440×900`) | Mobile Highlighting & Cards (`375×812`) |
 | :---: | :---: |
 | ![CorpIQ Desktop](./docs/screenshots/corpiq-desktop.png) | ![CorpIQ Mobile](./docs/screenshots/corpiq-mobile.png) |
 
