@@ -196,3 +196,7 @@ CorpIQ/
 - Built for the **FileSure take-home assignment** using the supplied fictional `companies.csv`.
 - No third-party animated UI component libraries (such as Componentry or Framer Motion) were copied or installed; all UI components were written cleanly for CorpIQ.
 - Icons provided by [Lucide](https://lucide.dev/). Fonts: [Inter](https://fonts.google.com/specimen/Inter) and [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono).
+
+
+## 🚀 Live Demo
+https://corpiq-platform.vercel.app/
